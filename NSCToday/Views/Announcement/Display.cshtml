@@ -1,0 +1,15 @@
+﻿@model NSCToday.Models.Announcement
+
+@{
+    ViewBag.Title = @Html.DisplayFor(model => model.EventName);
+}
+
+<h2>@Html.DisplayFor(model => model.EventName)</h2>
+
+<div>
+    <hr />
+    <p></p>
+    <p>
+        @Html.Raw(Server.HtmlDecode(Model.AnnouncementContent))
+    </p>
+</div>

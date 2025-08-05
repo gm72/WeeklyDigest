@@ -1,0 +1,41 @@
+﻿@model System.Web.Mvc.HandleErrorInfo
+
+@{
+    ViewBag.Title = "Error";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Error</title>
+</head>
+<body>
+    <hgroup>
+        <h1>Error.</h1>
+        <h2>An error occurred while processing your request.</h2>
+    </hgroup>
+    <br />
+    @if (Model != null)
+    {
+        <h3>@Model.Exception.GetType().Name</h3>
+        <pre>
+        @Model.Exception.ToString()
+    </pre>
+        <p>
+            thrown in @Model.ControllerName @Model.ActionName
+        </p>
+    }
+    <br />
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info" role="alertdialog">
+            <span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+            @TempData["Message"].ToString()
+        </div>
+    }
+    <br />
+    <input class="btn btn-info btn-sm" type="button" value="Click here to go back" onclick="@("window.history.go(-1)");" />
+</body>
+</html>
+

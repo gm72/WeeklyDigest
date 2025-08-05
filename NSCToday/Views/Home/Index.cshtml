@@ -1,0 +1,60 @@
+﻿@{
+    ViewBag.Title = "Nevada State Weekly Digest";
+}
+
+<div class="jumbotron">
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info text-center" role="alertdialog">
+            <span class="fa fa-graduation-cap" aria-hidden="true"></span>
+            @TempData["Message"].ToString()
+        </div>
+    }
+    <h1 class="text-center">Nevada State Weekly Digest</h1>
+    <img src="~/Content/images/building.png" class="img-responsive img-thumbnail" />
+    @*<p></p>
+    <p class="lead">This is Nevada State College's weekly digest for faculty, staff and students.</p>
+    <p>You may post announcements here, which will be sent for approval to the appropriate person and will appear in the announcement listing after the approval process.</p>
+    <p>To post an announcement, please click the button below and log in with your NSHE credentials.</p>*@
+    @*<div class="text-center"><input class="btn btn-primary btn-lg" type="button" value="Post an Announcement" onclick="@("window.location.href='" + @Url.Action("Create", "Announcement") + "'");" /></div>*@
+    <main class='container'>
+        <button class='myButt one' onclick="@("window.location.href='" + @Url.Action("Create", "Announcement") + "'");">
+            <div class='insider'></div>
+            <i class="fa fa-bullhorn"></i>&nbsp;&nbsp;&nbsp;Post an Announcement
+        </button>
+    </main>
+    @*<button onclick="StartProcess()" type="button" class="btn btn-primary btn-success">Start the process</button>*@
+</div>
+
+@*<script>
+        //CALLING METHOD IN THE CONTROLLER TO DO SOME WORK
+        function StartProcess() {
+
+            $(document).ready(function () {
+                $.ajax({
+                    url: "/Account/Logout",
+                    type: "POST",
+                    error: function (response) {
+                        alert(response);
+                    }
+                });
+            });
+
+            //$.getJSON("/Home/LongRunningProcess",
+            //    {},
+            //    function (data) {
+            //        if (!data) {
+            //            alert("Yahoo!!");
+            //        }
+            //        else {
+            //            //alert(data);
+            //            alert("Please Wait");
+            //        }
+            //    });
+        }
+
+    </script>*@
+
+
+

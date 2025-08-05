@@ -1,0 +1,98 @@
+﻿@model NSCToday.Models.Announcement
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>@Html.DisplayFor(model => model.EventName)</h2>
+<div>
+    <hr />
+    <dl class="dl-horizontal" style="padding:20px;">
+        <dt>
+            Posted By:
+        </dt>
+        <dd>
+            @ViewBag.PostedBy
+        </dd>
+        <dt>
+            Category:
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Category.Item)
+        </dd>
+
+        <dt>
+            Digest Week:
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DayPosted)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.AnnouncementContent)
+        </dt>
+
+        <dd>
+            @{
+                var myContent = Html.Raw(HttpUtility.HtmlDecode(Model.AnnouncementContent));
+
+                string myDescription1 = Html.Raw(HttpUtility.HtmlDecode(Model.linkDescription1)).ToString();
+                IHtmlString myUrl1 = new HtmlString(Html.Raw(HttpUtility.HtmlDecode(Model.linkUrl1)).ToString());
+
+                string myDescription2 = Html.Raw(HttpUtility.HtmlDecode(Model.linkDescription2)).ToString();
+                IHtmlString myUrl2 = new HtmlString(Html.Raw(HttpUtility.HtmlDecode(Model.linkUrl2)).ToString());
+
+                string myDescription3 = Html.Raw(HttpUtility.HtmlDecode(Model.linkDescription3)).ToString();
+                IHtmlString myUrl3 = new HtmlString(Html.Raw(HttpUtility.HtmlDecode(Model.linkUrl3)).ToString());
+            }
+
+            @myContent<p></p>
+            @myDescription1
+            @myUrl1
+            <p></p>
+            @myDescription2
+            @myUrl2
+            <p></p>
+            @myDescription3
+            @myUrl3
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MoreInfo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MoreInfo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Approved)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Approved)
+        </dd>
+
+    </dl>
+</div>
+<p></p>
+@if (Model.Approved == true && Model.DayPosted > DateTime.Now)
+{
+    <span class="label label-info">Approved/Pending</span>
+}
+else if (Model.Approved == true)
+{
+    <span class="label label-info">Approved</span>
+
+}
+else
+{
+    <input class="btn btn-success" data-toggle="tooltip" data-placement="left" title="Approve" data-original-title="Approve" type="button" value="Approve" onclick="@("window.location.href='" + @Url.Action("Approve", "Announcement", new { id = Model.ID }, null) + "'");" />
+}
+
+<p></p>
+<p></p>
+
+@Html.ActionLink("Back to List", "Index")

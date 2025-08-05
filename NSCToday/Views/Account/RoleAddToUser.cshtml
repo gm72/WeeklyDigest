@@ -1,0 +1,172 @@
+﻿@{
+    ViewBag.Title = "RoleAddToUser";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<div class="panel panel-default" style="margin-top:50px;">
+    <div class="panel-heading"><h2>Manage Roles</h2></div>
+    <div class="panel-body">
+
+        <a href="@Url.Action("RoleCreate", "Account")" class="btn btn-default roles-btn">Create New Role</a>
+        <a href="@Url.Action("RoleIndex", "Account")" class="btn btn-default roles-btn">Roles</a>
+
+        <p></p>
+
+        <div id="tabstrip">
+            <ul>
+                <li class="k-state-active">
+                    Add role to user
+                </li>
+                <li>
+                    Remove role from user
+                </li>
+                <li>
+                    List roles for user
+                </li>
+            </ul>
+            <div>
+                @using (Html.BeginForm("RoleAddToUser", "Account"))
+            {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+                    if (ViewBag.ResultMessage != null)
+                    {
+                        <div class="alert alert-info">@ViewBag.ResultMessage</div>
+                    }
+
+                    <p>
+                        Username : @Html.DropDownList("ActualName", ViewBag.Name as SelectList, new { @class = "form-control" })
+                        Role Name: @Html.DropDownList("RoleName", ViewBag.Roles as SelectList, new { @class = "form-control" })
+                    </p>
+
+                    <input type="submit" value="Save" />
+                }
+            </div>
+            <div>
+                @using (Html.BeginForm("DeleteRoleForUser", "Account"))
+            {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+                    <p>
+                        Username : @Html.DropDownList("ActualName", ViewBag.Name as SelectList, new { @class = "form-control" })
+                        Role Name: @Html.DropDownList("RoleName", ViewBag.Roles as SelectList, new { @class = "form-control" })
+                    </p>
+
+                    <input type="submit" value="Delete this user from Role" />
+                }
+            </div>
+            <div>
+                @using (Html.BeginForm("GetRoles", "Account"))
+            {
+                    @Html.AntiForgeryToken()
+                    <p>
+                        Name : @Html.DropDownList("ActualName", ViewBag.Name as SelectList, new { @class = "form-control" })
+                    </p>
+
+                    <input type="submit" value="Get Roles for this User" />
+                }
+            </div>
+        </div>
+
+        <p></p>
+
+        <div>
+            @if (ViewBag.RolesForThisUser != null)
+            {
+                <div class="alert alert-success">
+                    <h3>Roles for this user </h3>
+                    <ol>
+                        @foreach (string s in ViewBag.RolesForThisUser)
+                {
+                            <li>@s</li>
+                        }
+                    </ol>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<script>
+    $(document).ready(function () {
+        $("#tabstrip").kendoTabStrip({
+            tabPosition: "top",
+            animation: { open: { effects: "fadeIn" } }
+        });
+    });
+</script>
+
+
+
+@*<h2>Add role to user</h2>
+        @using (Html.BeginForm("RoleAddToUser", "Account"))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true)
+
+            if (ViewBag.ResultMessage != null)
+            {
+                <div class="alert alert-info">@ViewBag.ResultMessage</div>
+            }
+
+            <p>
+                Username : @Html.DropDownList("ActualName", ViewBag.Name as SelectList, new { @class = "form-control" })
+                Role Name: @Html.DropDownList("RoleName", ViewBag.Roles as SelectList, new { @class = "form-control" })
+            </p>
+
+            <input type="submit" value="Save" />
+        }
+
+        <h2>Remove role from user</h2>
+        @using (Html.BeginForm("DeleteRoleForUser", "Account"))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true)
+
+            <p>
+                Username : @Html.DropDownList("ActualName", ViewBag.Name as SelectList, new { @class = "form-control" })
+                Role Name: @Html.DropDownList("RoleName", ViewBag.Roles as SelectList, new { @class = "form-control" })
+            </p>
+
+            <input type="submit" value="Delete this user from Role" />
+        }
+
+        <h2>List roles for user</h2>
+        @using (Html.BeginForm("GetRoles", "Account"))
+        {
+            @Html.AntiForgeryToken()
+            <p>
+                Name : @Html.DropDownList("ActualName", ViewBag.Name as SelectList, new { @class = "form-control" })
+            </p>
+
+            <input type="submit" value="Get Roles for this User" />
+        }
+
+        <p></p>
+
+        @if (ViewBag.RolesForThisUser != null)
+        {
+            <div class="alert alert-success">
+                <h3>Roles for this user </h3>
+                <ol>
+                    @foreach (string s in ViewBag.RolesForThisUser)
+                    {
+                        <li>@s</li>
+                    }
+                </ol>
+            </div>
+        }
+    </div>*@
+
+
+

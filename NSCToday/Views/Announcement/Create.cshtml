@@ -1,0 +1,289 @@
+﻿@model NSCToday.Models.Announcement
+
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<div>
+    <img src="~/Content/images/building-2.png" class="img-responsive img-thumbnail" />
+    <p></p>
+    <h2>Post an Announcement</h2>
+    <h4>Fill out the form below to submit your announcement request for approval.</h4>
+    <small>Note: If you are uploading and inserting images as part of your announcement content, please be sure to resize it to fit the window for proper display.</small>
+
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.Label("Audience:", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+
+                    @Html.CheckBoxFor(a => a.Students, htmlAttributes: new { @checked = "true", @disabled = "true" })&nbsp;&nbsp;FT Faculty, Staff and Student Workers<br />
+                    @*@Html.CheckBoxFor(a => a.Students)&nbsp;&nbsp;Students<br />
+                        @Html.CheckBoxFor(a => a.Staff)&nbsp;&nbsp;Staff*@
+
+                    @*@{
+                            var AudienceItems = new List<SelectListItem> {
+                                new SelectListItem{ Text="Students", Value = "Students" },
+                                new SelectListItem{ Text="Staff", Value = "Staff" },
+                                new SelectListItem{ Text="Employees", Value = "Employees" },
+                                new SelectListItem{ Text="Faculty", Value = "Faculty" }
+                                };
+                        }
+                        @Html.ListBox("Audience", AudienceItems, new { Multiple = "multiple", Size = 4, @class = "form-control", @id = "AttendeeSelect" })
+                        @Html.ValidationMessageFor(model => model.Audience, "", new { @class = "text-danger", multiple = "multiple" })*@
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.CategoryID, "Category", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownList("CategoryID", null, htmlAttributes: new { @class = "form-control" })<br />
+                    @Html.ValidationMessageFor(model => model.CategoryID, "", new { @class = "text-danger" })
+                    @*@Html.DropDownListFor(
+                            x => x.CategoryID,
+                            new SelectList(ViewBag.CategoryID, "CategoryID", "Item"),
+                            "-- Please select a category --"
+                        )
+                                        @Html.ValidationMessageFor(x => x.CategoryID)*@
+                </div>
+            </div>
+
+            @*<div class="form-group">
+                    @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @fullName
+                        @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control", @Value = fullName, @Readonly = true } })
+                        <input type="hidden" name="Name" value="@fullName" />
+                        @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @email
+                     @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control", @Value = email, @Readonly = true } })
+                        <input type="hidden" name="Email" value="@email" />
+                   @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PhoneNumber, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @phone
+                        @Html.EditorFor(model => model.PhoneNumber, new { htmlAttributes = new { @class = "form-control", @Value = phone, @Readonly = true } })
+                        <input type="hidden" name="PhoneNumber" value="@phone" />
+                        @Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-danger" })
+                    </div>
+                </div>*@
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.EventName, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @*@Html.EditorFor(model => model.EventName, new { @class = "myCss" })*@
+                    @*@Html.TextBoxFor(model => model.EventName, new { htmlAttributes = new { style= "width:500", @class = "form-control", maxlength = "", placeholder = "The title for the announcement" } })*@
+                    @Html.EditorFor(model => model.EventName, new { htmlAttributes = new { @class = "form-control", placeholder = "Announcement Title" } })<br />
+                    @Html.ValidationMessageFor(model => model.EventName, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.DayPosted, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @(Html.Kendo().DatePicker()
+                  .Name("DayPosted")
+                  .HtmlAttributes(new { id = "DayPosted", style = "width: 150px" })
+                    )
+                    @*@Html.EditorFor(model => model.DayPosted, new { htmlAttributes = new { @class = "form-control", placeholder = "You can select a future date here and the announcement will go out on that day" } })*@
+                    <br />@Html.ValidationMessageFor(model => model.DayPosted, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.MoreInfo, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.MoreInfo, new { htmlAttributes = new { @class = "form-control", placeholder = "Details placed here will show when the email digests are mailed out" } })
+                    @Html.ValidationMessageFor(model => model.MoreInfo, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            @*<div id="example">
+                    <textarea id="editor" name="AnnouncementContent"> </textarea>
+                </div>
+
+                <script type="text/javascript">
+                    $(document).ready(function () {
+                        $("#editor").kendoEditor(
+                            {
+                                tools: [
+                                    "bold",
+                                    "italic",
+                                    "underline",
+                                    "strikethrough",
+                                    "justifyLeft",
+                                    "justifyCenter",
+                                    "justifyRight",
+                                    "justifyFull",
+                                    "insertUnorderedList",
+                                    "insertOrderedList",
+                                    "indent",
+                                    "outdent",
+                                    "createLink",
+                                    "unlink",
+                                    "insertImage",
+                                    "insertFile",
+                                    "subscript",
+                                    "superscript",
+                                    "tableWizard",
+                                    "createTable",
+                                    "addRowAbove",
+                                    "addRowBelow",
+                                    "addColumnLeft",
+                                    "addColumnRight",
+                                    "deleteRow",
+                                    "deleteColumn",
+                                    "viewHtml",
+                                    "formatting",
+                                    "cleanFormatting",
+                                    "fontName",
+                                    "fontSize",
+                                    "foreColor",
+                                    "backColor",
+                                    "print",
+                                ]
+                            });
+                    });
+                </script>*@
+
+            <div class="form-group editor-field">
+                @Html.LabelFor(model => model.AnnouncementContent, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @(Html.Kendo().Editor()
+                  .Name("AnnouncementContent")
+                  @*.Tools(tools => tools
+                            .Clear()
+                            .Bold()
+                            .Italic()
+                            .Underline()
+                            .Strikethrough()
+                            .JustifyCenter().JustifyFull().JustifyLeft().JustifyRight()
+                            .CreateLink().Unlink().TableEditing().FontColor().BackColor())
+                     .Value(@<text>
+                                Hello Kendo Editor <some text with html tags here>
+                        </text>)*@
+                  .HtmlAttributes(new { id = "AnnouncementContent", style = "height:600px; width:600px;" })
+                  .Resizable(resizable => resizable.Content(true).Toolbar(true))
+                  .ImageBrowser(imageBrowser => imageBrowser
+                      .Image("http://webapps.nevadastate.edu/digest/Content/UserFiles/Images/{0}")
+                      .Read("Read", "ImageBrowser")
+                      .Create("Create", "ImageBrowser")
+                      .Destroy("Destroy", "ImageBrowser")
+                      .Upload("Upload", "ImageBrowser")
+                      .Thumbnail("Thumbnail", "ImageBrowser")
+                  )
+                  .FileBrowser(fileBrowser => fileBrowser
+                 .File("~/Content/UserFiles/Images/{0}")
+                 .Read("Read", "FileBrowser")
+                 .Create("Create", "FileBrowser")
+                 .Destroy("Destroy", "FileBrowser")
+                 .Upload("Upload", "FileBrowser")
+              )
+                    )
+                </div>
+
+                <div>
+                    <div class="panel panel-heading">If you want to add any additional external links which will appear in your post, please identify them below.</div>
+                    <div class="form-group">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-10">
+                            @Html.Label("External Link Description", htmlAttributes: new { @class = "control-label col-md-2" })
+                            @Html.EditorFor(model => model.linkDescription1, new { htmlAttributes = new { @class = "form-control", placeholder = "Text that will appear for external link 1" } })
+                            @Html.Label("External Link URL", htmlAttributes: new { @class = "control-label col-md-2" })
+                            @Html.EditorFor(model => model.linkUrl1, new { htmlAttributes = new { @class = "form-control", placeholder = "http://www.samplesite.com/samplePage" } })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-10">
+                            @Html.Label("External Link Description", htmlAttributes: new { @class = "control-label col-md-2" })
+                            @Html.EditorFor(model => model.linkDescription2, new { htmlAttributes = new { @class = "form-control", placeholder = "Text that will appear for external link 2" } })
+                            @Html.Label("External Link URL", htmlAttributes: new { @class = "control-label col-md-2" })
+                            @Html.EditorFor(model => model.linkUrl2, new { htmlAttributes = new { @class = "form-control", placeholder = "http://www.samplesite.com/samplePage" } })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-10">
+                            @Html.Label("External Link Description", htmlAttributes: new { @class = "control-label col-md-2" })
+                            @Html.EditorFor(model => model.linkDescription3, new { htmlAttributes = new { @class = "form-control", placeholder = "Text that will appear for external link 3" } })
+                            @Html.Label("External Link URL", htmlAttributes: new { @class = "control-label col-md-2" })
+                            @Html.EditorFor(model => model.linkUrl3, new { htmlAttributes = new { @class = "form-control", placeholder = "http://www.samplesite.com/samplePage" } })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @*<div class="form-group">
+                    @Html.LabelFor(model => model.Approved, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        <div class="checkbox">
+                            @Html.EditorFor(model => model.Approved)
+                            @Html.ValidationMessageFor(model => model.Approved, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>*@
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Submit" class="btn btn-success" />
+                    <input class="btn btn-default" type="button" value="Cancel" onclick="@("window.location.href='" + @Url.Action("Index", "Home") + "'"); StartPost();" />
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+
+@*<script type="text/javascript">
+        $(document).ready(function () {
+            alert("ready!");
+            $(".k-palette,.k-reset").find('ul.k-palette').find('li').each(function () {
+                if ($(this).attr('aria-label') === "#ffccff")
+                {
+                    $(this).css('display','block');
+                }
+                else { $(this).css('display', 'none'); }
+            });
+
+            });
+        });
+    </script>*@
+
+
+
+<script>
+    function StartPost() {
+        $.getJSON("/Announcement/Create",
+            {},
+            function (data) {
+                if (!data) {
+                    alert("Success");
+                }
+                else {
+                    alert(data);
+                }
+            });
+    }
+</script>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Live Help";
+}
+<h2>Live Help</h2>
+<div class="container">
+    Username: <input type="text" id="username" />
+    Message: <input type="text" id="message" />
+    <input type="button" id="send" value="Send" />
+    <input type="hidden" id="displayname" />
+    <ul id="liveHelp"></ul>
+</div>
+@section scripts {
+    @*<script src="~/Scripts/jquery.signalR-2.2.1.min.js"></script>
+    <script src="~/signalr/hubs"></script>*@
+    <script>
+        $(function () {
+            // Reference the auto-generated proxy for the hub.
+            var liveHelp = $.connection.liveHelpHub;
+            // Create a function that the hub can call back to display messages.
+            liveHelp.client.showMessage = function (username, message) {
+                // Add the message to the page.
+                $('#liveHelp').append('<li><strong>' + htmlEncode(username)
+                    + '</strong>: ' + htmlEncode(message) + '</li>');
+            };
+            // Start the connection.
+            $.connection.hub.start().done(function () {
+                $('#send').click(function () {
+                    // Call the Send method on the hub.
+                    liveHelp.server.sendMessage($('#username').val(), $('#message').val());
+                    // Clear text box and reset focus for next comment.
+                    $('#message').val('').focus();
+                });
+            });
+        });
+        // This optional function html-encodes messages for display in the page.
+        function htmlEncode(value) {
+            var encodedValue = $('<div />').text(value).html();
+            return encodedValue;
+        }
+    </script>
+}

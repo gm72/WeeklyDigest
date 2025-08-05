@@ -1,0 +1,33 @@
+﻿@{
+    ViewBag.Title = "RoleIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="panel panel-default" style="margin-top:50px;">
+    <div class="panel-heading">
+        <h2>Manage Roles</h2>
+    </div>
+    <div class="panel-body">
+
+        <a href="@Url.Action("RoleCreate", "Account")" class="btn btn-default roles-btn">Create New Role</a>
+        <a href="@Url.Action("RoleAddToUser", "Account")" class="btn btn-default roles-btn">Manage Roles</a>
+
+
+        <p></p>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">View Roles</div>
+            <div class="panel-body">
+                @foreach (string s in Model)
+                {
+                    <p>
+                        <strong>@s</strong> |
+                        <span onclick=" return confirm('Are you sure to delete?') "><a href="/Account/RoleDelete?RoleName=@s" class="delLink">Delete</a></span>
+                    </p>
+                }
+            </div>
+        </div>
+
+
+    </div>
+</div>

@@ -1,0 +1,53 @@
+﻿@using Microsoft.AspNet.Identity
+@if (Request.IsAuthenticated)
+{
+    using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
+    {
+        @Html.AntiForgeryToken()
+            var thisName = User.Identity.Name;
+            if (Session["Name"] != null)
+            {
+                thisName = Session["Name"].ToString();
+            }
+        <ul class="nav navbar-nav navbar-right">
+            <li>
+                @*@Html.ActionLink("Hello, " + thisName, "Edit", "Account", new { id = User.Identity.GetUserId() }, htmlAttributes: new { title = "Account Settings" })*@
+                
+                <span style="position:relative; top:15px; font-weight:600; padding:10px;">Hello, @thisName!</span>
+            </li>
+            <li><a href="javascript:document.getElementById('logoutForm').submit()" onclick="Logoff();">Log off</a></li>
+        </ul>
+    }
+}
+else
+{
+    <ul class="nav navbar-nav navbar-right">
+        @*<li>@Html.ActionLink("Register", "Register", "Account", routeValues: null, htmlAttributes: new { id = "registerLink" })</li>*@
+        <li>@Html.ActionLink("Log in", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink" })</li>
+    </ul>
+}
+
+<script>
+    function Logout() {
+        //$.getJSON("/Account/Logout",
+        //{},
+        //function (data) {
+        //    if (!data) {
+        //        alert("Success");
+        //    }
+        //    else
+        //    {
+        //        alert(data);
+        //    }
+        //});
+        $(document).ready(function () {
+            $.ajax({
+                url: "/Account/Logout",
+                type: "POST",
+                error: function (response) {
+                    alert(response);
+                }
+            });
+        });
+    }
+</script>

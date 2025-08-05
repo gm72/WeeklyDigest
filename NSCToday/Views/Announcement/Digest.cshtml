@@ -1,0 +1,98 @@
+﻿@model PagedList.IPagedList<NSCToday.Models.Announcement>
+@using PagedList.Mvc;
+<link href="~/Content/PagedList.css" rel="stylesheet" type="text/css" />
+@{
+    ViewBag.Title = "Nevada State Weekly Digest";
+}
+
+@if (Request.QueryString["View"] == null)
+{
+    <style>
+        body {
+            padding-top: 100px !important;
+            padding-bottom: 0px !important;
+        }
+    </style>
+}
+else
+{
+    <style>
+        body {
+            padding-top: 0px !important;
+            padding-bottom: 0px !important;
+        }
+    </style>
+}
+<div id="result">
+    @{
+        if (Request.QueryString["View"] == null || !Request.QueryString["View"].Contains("1"))
+        {
+            <div class="row">
+                <div class="form-inline">
+
+                    @using (Ajax.BeginForm(new AjaxOptions { HttpMethod = "post", InsertionMode = InsertionMode.Replace, UpdateTargetId = "result" }))
+                {
+                        @Html.AntiForgeryToken()
+                        <h1>Nevada State Weekly Digest Posts</h1>
+                        <div class="row custom-padding">
+                            <div class="col-md-6">
+                                <label for="startDate" style="width:100px;">Title:</label>
+                                <input type='text' name="title" id="title" class="form-control" />
+                            </div>
+                            <div class="col-md-6">
+
+                                <label for="CategoryID" style="width:100px;">Category:</label>
+                                @Html.DropDownList("categoryID", null, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="row custom-padding">
+                            <div class="col-md-6">
+                                <label for="startDate" style="width:100px;">Start Date:</label>
+                                @(Html.Kendo().DatePicker()
+                              .Name("startDate")
+                              .HtmlAttributes(new { id = "startDate", style = "width: 150px" })
+                                )
+                                <label for="endDate">End Date:</label>
+                                @(Html.Kendo().DatePicker()
+                              .Name("endDate")
+                              .HtmlAttributes(new { id = "endDate", style = "width: 150px" })
+                                )
+                            </div>
+                            <div class="col-md-6">
+                                <input type="submit" name="submit" id="filterSubmit" value="Filter" class="btn btn-success btn-sm" />
+                                @if (Request.QueryString["View"] != null)
+                                {
+                                    <input type="button" name="clear" id="btnClear" value="Clear" class="btn btn-success btn-sm" onclick="location.href='@Url.Action("Digest", "Announcement", new { view = 0 })'" />
+                                }
+                                else
+                                {
+                                    <input type="button" name="clear" id="btnClear" value="Clear" class="btn btn-success btn-sm" onclick="location.href='@Url.Action("Digest", "Announcement")'" />
+                                }
+                            </div>
+                        </div>
+                        if (ViewBag.Msg != null)
+                        {
+                            <div class="row custom-padding">
+                                <div id="divMessage" role="alert" class="alert alert-info col-md-12">
+                                    @ViewBag.Msg
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    }
+
+    <div class="row">
+
+        @if (Request.QueryString["View"] == null || !Request.QueryString["View"].Contains("1"))
+        {
+            @Html.Partial("~/Views/Shared/_Events.cshtml")
+        }
+        else
+        {
+            @Html.Partial("~/Views/Shared/_EventsApplet.cshtml")
+        }
+    </div>
+</div>

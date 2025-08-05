@@ -1,0 +1,225 @@
+﻿@*@{
+        var thisAccessLevel = 1;
+        if (Session["AccessLevel"] != null)
+        {
+            thisAccessLevel = Convert.ToInt32(Session["AccessLevel"]);
+        }
+    }*@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Nevada State Weekly Digest</title>
+
+    <link rel="shortcut icon" href="~/favicon.ico" type="image/x-icon" />
+    <link href="https://kendo.cdn.telerik.com/2017.1.118/styles/kendo.common.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://kendo.cdn.telerik.com/2017.1.118/styles/kendo.mobile.all.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://kendo.cdn.telerik.com/2017.1.118/styles/kendo.dataviz.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://kendo.cdn.telerik.com/2017.1.118/styles/kendo.blueopal.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://kendo.cdn.telerik.com/2017.1.118/styles/kendo.dataviz.blueopal.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://kendo.cdn.telerik.com/2017.1.118/js/jquery.min.js"></script>
+    <script src="https://kendo.cdn.telerik.com/2017.1.118/js/jszip.min.js"></script>
+    <script src="https://kendo.cdn.telerik.com/2017.1.118/js/kendo.all.min.js"></script>
+    <script src="https://kendo.cdn.telerik.com/2017.1.118/js/kendo.aspnetmvc.min.js"></script>
+    <link href="https://fonts.googleapis.com/css?family=Rokkitt" rel="stylesheet">
+
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/Helper.js" type="text/javascript"></script>
+    <script src="~/Scripts/jquery.signalR-2.2.1.min.js" type="text/javascript"></script>
+    <script src="~/signalr/hubs"></script>
+    <link href="@Url.Content("~/Content/animate.css")" rel="stylesheet" type="text/css" />
+    <!-- JavaScript -->
+    @RenderSection("JavaScript", false)
+    @Styles.Render("~/Content/css")
+
+    <script type="text/javascript">
+        $(function () {
+            // Reference the auto-generated proxy for the hub.
+            var progress = $.connection.progressHub;
+            console.log(progress);
+
+            // Create a function that the hub can call back to display messages.
+            progress.client.AddProgress = function (message, percentage) {
+                ProgressBarModal("show", message + " " + percentage);
+                $('#ProgressMessage').width(percentage);
+                if (percentage == "100%") {
+                    ProgressBarModal();
+                }
+            };
+
+            $.connection.hub.start().done(function () {
+                var connectionId = $.connection.hub.id;
+                console.log(connectionId);
+            });
+        });
+    </script>
+
+</head>
+<body>
+    @if (Request.QueryString["View"] == null)
+    {
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="container">
+
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    @*@Html.ActionLink(".", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })*@
+                    <a href="@Url.Action("Index", "Home")" class="navbar-brand animated fadeIn"></a>
+                    @*@Html.ActionLink(".", "Index", "Home", null, new { @class = "navbar-brand" })*@
+                    @*<a href="/" class="btn btn-warning"><span class="glyphicon glyphicon-plus-sign"></span></a>*@
+                </div>
+
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav" role="menu" aria-labelledby="dropdownMenu">
+                        @if (Request.IsAuthenticated)
+                        {
+                            <li class="menu-item dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Announcements<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li class="menu-item ">
+                                        @Html.ActionLink("Post", "Create", "Announcement")
+                                    </li>
+
+                                    @if (User.IsInRole("Approver") || User.IsInRole("Admin") || User.IsInRole("SuperUser"))
+                                    {
+                                        <li class="menu-item ">
+                                            @Html.ActionLink("Manage", "Index", "Announcement")
+                                        </li>
+                                    }
+                                    <li>@Html.ActionLink("View", "Digest", "Announcement")</li>
+                                </ul>
+                            </li>
+
+                            if (User.IsInRole("SuperUser"))
+                            {
+                                <li>@Html.ActionLink("Users", "Index", "Account")</li>
+                            }
+
+                            if (User.IsInRole("Admin") || User.IsInRole("SuperUser"))
+                            {
+                                <li>@Html.ActionLink("Categories", "Index", "Category")</li>
+                                <li>@Html.ActionLink("DRM", "Index", "ExternalEmail")</li>
+                                if (User.IsInRole("SuperUser"))
+                                {
+                                    <li>@Html.ActionLink("Roles", "RoleAddToUser", "Account")</li>
+                                    @*<li>@Html.ActionLink("Send Digest", "Digest", "Home", null, new { key = "3961020" })</li>*@
+                                    @*<li>@Html.ActionLink("Live Help", "LiveHelp", "Home")</li>*@
+                                }
+                            }
+                        }
+                    </ul>
+                    @Html.Partial("_LoginPartial")
+                </div>
+            </div>
+        </div>
+    }
+
+    @*PROGRESS BAR MODAL*@
+    <div class="modal fade in" id="mod-progress" data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-center">
+                    <span class="fa fa-graduation-cap fa-3x">Nevada State Weekly Digest</span>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        @*<div class="i-circle warning"><i class="fa fa-info"></i></div>*@
+                        <div id="result" style="font-size: 1.1em; padding-bottom: 5px">
+                            <p id="progressBarParagraph"></p>
+                        </div>
+                        <div style="width: 30%; margin: 0 auto; display:none;">
+                            <div id="progressbar" style="width: 300px; height: 15px"></div>
+                            <br />
+                        </div>
+                        <div id="ProgressStripe" class="progress progress-striped active" style="position:relative; top:10px; width:100%;">
+                            <div id="ProgressMessage" class="progress-bar progress-bar-info" style="width: 100%; border:none;"></div>
+                        </div>
+                        <br />
+                    </div>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <!-- /.modal -->
+
+    <div class="container body-content">
+        @RenderBody()
+    </div>
+
+    @*@Scripts.Render("~/bundles/jqueryui")
+        @Styles.Render("Content/cssjqryUi")*@
+
+    <script type="text/javascript">
+        $(function () {
+            jQuery.fn.extend({
+                disable: function (state) {
+                    return this.each(function () {
+                        this.disabled = state;
+                    });
+                }
+            });
+
+            $("#ddFrequency").change(function () {
+                $(this).find("option:selected").each(function () {
+                    if ($(this).attr("value") == "0") {
+                        $("#divDailyAlert").fadeIn("slow");
+                        $("#divWeeklyAlert").hide();
+                        $("#divMonthlyAlert").hide();
+                    }
+                    else if ($(this).attr("value") == "1") {
+                        $("#divDailyAlert").hide();
+                        $("#divWeeklyAlert").fadeIn("slow");
+                        $("#divMonthlyAlert").hide();
+                    }
+                    else if ($(this).attr("value") == "2") {
+                        $("#divDailyAlert").hide();
+                        $("#divWeeklyAlert").hide();
+                        $("#divMonthlyAlert").fadeIn("slow");
+                    }
+                    else {
+                        $("#divDailyAlert").hide();
+                        $("#divWeeklyAlert").hide();
+                        $("#divMonthlyAlert").hide();
+                    }
+                });
+            }).change();
+
+            $('#filterSubmit').disable(true);
+
+            $('#title').change(function () {
+                $('#filterSubmit').disable(false);
+            });
+
+            $('#categoryID').change(function () {
+                $('#filterSubmit').disable(false);
+            });
+
+            $('#startDate').change(function () {
+                $('#filterSubmit').disable(false);
+            });
+        });
+
+        $(document).on('invalid-form.validate', 'form', function () {
+            var button = $(this).find('input[type="submit"]');
+            setTimeout(function () {
+                button.removeAttr('disabled');
+            }, 1);
+        });
+        $(document).on('submit', 'form', function () {
+            var button = $(this).find('input[type="submit"]');
+            setTimeout(function () {
+                button.attr('disabled', 'disabled');
+            }, 0);
+        });
+    </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

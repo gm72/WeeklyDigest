@@ -1,0 +1,889 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit http://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>\\ws-04\c$/apps/NSCToday</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="ApplicationInsights.config">
+      <publishTime>02/16/2017 08:46:12</publishTime>
+    </File>
+    <File Include="App_Start/RouteConfig.cs">
+      <publishTime>02/17/2017 15:22:13</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>02/16/2017 08:46:13</publishTime>
+    </File>
+    <File Include="bin/ApplicationInsights.config">
+      <publishTime>02/16/2017 08:46:12</publishTime>
+    </File>
+    <File Include="bin/bg-BG/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/cs-CZ/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/da-DK/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/de-DE/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.dll">
+      <publishTime>02/16/2017 08:46:15</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.SqlServer.dll">
+      <publishTime>02/16/2017 08:46:15</publishTime>
+    </File>
+    <File Include="bin/es-ES/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/fr-CA/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/fr-FR/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/he-IL/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/it-IT/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/Kendo.Mvc.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Agent.Intercept.dll">
+      <publishTime>02/16/2017 08:46:17</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.DependencyCollector.dll">
+      <publishTime>02/16/2017 08:46:18</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.PerfCounterCollector.dll">
+      <publishTime>02/16/2017 08:46:18</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.ServerTelemetryChannel.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Web.dll">
+      <publishTime>02/16/2017 08:46:18</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.WindowsServer.dll">
+      <publishTime>02/16/2017 08:46:19</publishTime>
+    </File>
+    <File Include="bin/Microsoft.ApplicationInsights.dll">
+      <publishTime>02/16/2017 08:46:17</publishTime>
+    </File>
+    <File Include="bin/Microsoft.ApplicationInsights.TraceListener.dll">
+      <publishTime>12/07/2016 18:27:24</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Core.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.EntityFramework.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Owin.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.SignalR.Core.dll">
+      <publishTime>07/14/2016 02:35:18</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.SignalR.SystemWeb.dll">
+      <publishTime>07/14/2016 02:35:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.dll">
+      <publishTime>02/16/2017 08:46:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Host.SystemWeb.dll">
+      <publishTime>02/16/2017 08:46:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Cookies.dll">
+      <publishTime>02/16/2017 08:46:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.dll">
+      <publishTime>02/16/2017 08:46:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Facebook.dll">
+      <publishTime>02/16/2017 08:46:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Google.dll">
+      <publishTime>02/16/2017 08:46:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.MicrosoftAccount.dll">
+      <publishTime>02/16/2017 08:46:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.OAuth.dll">
+      <publishTime>02/16/2017 08:46:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Twitter.dll">
+      <publishTime>02/16/2017 08:46:23</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>02/16/2017 08:46:23</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>02/16/2017 08:46:23</publishTime>
+    </File>
+    <File Include="bin/nl-NL/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/NSCToday.dll">
+      <publishTime>03/08/2017 11:13:49</publishTime>
+    </File>
+    <File Include="bin/Owin.dll">
+      <publishTime>02/16/2017 08:46:24</publishTime>
+    </File>
+    <File Include="bin/PagedList.dll">
+      <publishTime>09/30/2013 17:36:38</publishTime>
+    </File>
+    <File Include="bin/PagedList.Mvc.dll">
+      <publishTime>09/30/2013 18:15:20</publishTime>
+    </File>
+    <File Include="bin/pl-PL/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/Postal.dll">
+      <publishTime>09/05/2014 09:15:08</publishTime>
+    </File>
+    <File Include="bin/pt-BR/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/pt-PT/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/RazorEngine.dll">
+      <publishTime>01/17/2014 09:17:04</publishTime>
+    </File>
+    <File Include="bin/ro-RO/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe.config">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.rsp">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.rsp">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.Scripting.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.Scripting.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.amd64.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.x86.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.AppContext.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.StackTrace.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.Primitives.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe.config">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.rsp">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>02/16/2017 08:46:21</publishTime>
+    </File>
+    <File Include="bin/ru-RU/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/sk-SK/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/sv-SE/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>02/16/2017 08:46:20</publishTime>
+    </File>
+    <File Include="bin/tr-TR/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/uk-UA/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>02/16/2017 08:46:25</publishTime>
+    </File>
+    <File Include="bin/zh-CN/Kendo.Mvc.resources.dll">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.css">
+      <publishTime>02/16/2017 08:46:05</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.css.map">
+      <publishTime>02/16/2017 08:46:05</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.min.css">
+      <publishTime>02/16/2017 08:46:05</publishTime>
+    </File>
+    <File Include="Content/bootstrap-theme.min.css.map">
+      <publishTime>02/16/2017 08:46:05</publishTime>
+    </File>
+    <File Include="Content/bootstrap-united.css">
+      <publishTime>02/22/2017 14:49:39</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>02/16/2017 09:42:46</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css.map">
+      <publishTime>02/16/2017 08:46:05</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>02/16/2017 09:42:51</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css.map">
+      <publishTime>02/16/2017 08:46:05</publishTime>
+    </File>
+    <File Include="Content/cerrulean.css">
+      <publishTime>02/16/2017 09:43:25</publishTime>
+    </File>
+    <File Include="Content/font-awesome.css">
+      <publishTime>02/16/2017 09:44:25</publishTime>
+    </File>
+    <File Include="Content/font-awesome.min.css">
+      <publishTime>02/16/2017 09:44:25</publishTime>
+    </File>
+    <File Include="Content/images/building-2.png">
+      <publishTime>02/24/2017 10:07:08</publishTime>
+    </File>
+    <File Include="Content/images/building.png">
+      <publishTime>02/24/2017 09:53:20</publishTime>
+    </File>
+    <File Include="Content/images/calendar.png">
+      <publishTime>02/21/2017 15:34:20</publishTime>
+    </File>
+    <File Include="Content/images/loading.gif">
+      <publishTime>02/22/2017 08:45:39</publishTime>
+    </File>
+    <File Include="Content/images/nsc-200x70.png">
+      <publishTime>02/23/2017 09:47:07</publishTime>
+    </File>
+    <File Include="Content/images/nsc-icon.png">
+      <publishTime>02/22/2017 15:51:54</publishTime>
+    </File>
+    <File Include="Content/images/nsc.png">
+      <publishTime>02/22/2017 15:45:07</publishTime>
+    </File>
+    <File Include="Content/PagedList.css">
+      <publishTime>02/16/2017 09:23:57</publishTime>
+    </File>
+    <File Include="Content/Site.css">
+      <publishTime>03/06/2017 11:22:10</publishTime>
+    </File>
+    <File Include="Content/Supernice.css">
+      <publishTime>02/23/2017 10:41:32</publishTime>
+    </File>
+    <File Include="Content/themes/base/accordion.css">
+      <publishTime>02/28/2017 15:58:11</publishTime>
+    </File>
+    <File Include="Content/themes/base/all.css">
+      <publishTime>02/28/2017 15:58:11</publishTime>
+    </File>
+    <File Include="Content/themes/base/autocomplete.css">
+      <publishTime>02/28/2017 15:58:11</publishTime>
+    </File>
+    <File Include="Content/themes/base/base.css">
+      <publishTime>02/28/2017 15:58:11</publishTime>
+    </File>
+    <File Include="Content/themes/base/button.css">
+      <publishTime>02/28/2017 15:58:11</publishTime>
+    </File>
+    <File Include="Content/themes/base/core.css">
+      <publishTime>02/28/2017 15:58:11</publishTime>
+    </File>
+    <File Include="Content/themes/base/datepicker.css">
+      <publishTime>02/28/2017 15:58:11</publishTime>
+    </File>
+    <File Include="Content/themes/base/dialog.css">
+      <publishTime>02/28/2017 15:58:11</publishTime>
+    </File>
+    <File Include="Content/themes/base/draggable.css">
+      <publishTime>02/28/2017 15:58:11</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_flat_0_aaaaaa_40x100.png">
+      <publishTime>02/28/2017 15:58:11</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_flat_75_ffffff_40x100.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_glass_55_fbf9ee_1x400.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_glass_65_ffffff_1x400.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_glass_75_dadada_1x400.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_glass_75_e6e6e6_1x400.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_glass_95_fef1ec_1x400.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_highlight-soft_75_cccccc_1x100.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_222222_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_2e83ff_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_444444_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_454545_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_555555_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_777620_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_777777_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_888888_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_cc0000_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_cd0a0a_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_ffffff_256x240.png">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/jquery-ui.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/jquery-ui.min.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/menu.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/progressbar.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/resizable.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/selectable.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/selectmenu.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/slider.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/sortable.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/spinner.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/tabs.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/theme.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/themes/base/tooltip.css">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Content/UserFiles/Images/blue.PNG">
+      <publishTime>02/22/2017 10:40:55</publishTime>
+    </File>
+    <File Include="Content/UserFiles/Images/Chrysanthemum.jpg">
+      <publishTime>02/22/2017 11:09:07</publishTime>
+    </File>
+    <File Include="Content/UserFiles/Images/instructurecon.jpg">
+      <publishTime>02/22/2017 08:52:32</publishTime>
+    </File>
+    <File Include="Content/UserFiles/Images/Penguins.jpg">
+      <publishTime>02/23/2017 14:16:44</publishTime>
+    </File>
+    <File Include="Content/UserFiles/Images/Tulips.jpg">
+      <publishTime>02/22/2017 11:16:27</publishTime>
+    </File>
+    <File Include="Controllers/AccountController.cs">
+      <publishTime>02/17/2017 15:27:13</publishTime>
+    </File>
+    <File Include="Controllers/AnnouncementController.cs">
+      <publishTime>02/27/2017 15:16:18</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>02/22/2017 10:12:36</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.eot">
+      <publishTime>02/16/2017 09:44:25</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.svg">
+      <publishTime>02/16/2017 09:44:25</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.ttf">
+      <publishTime>02/16/2017 09:44:25</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff">
+      <publishTime>02/16/2017 09:44:25</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff2">
+      <publishTime>02/16/2017 09:44:25</publishTime>
+    </File>
+    <File Include="fonts/FontAwesome.otf">
+      <publishTime>02/16/2017 09:44:25</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>02/16/2017 08:46:12</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>02/16/2017 08:46:12</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>02/16/2017 08:46:12</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>02/16/2017 08:46:12</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff2">
+      <publishTime>02/16/2017 08:46:12</publishTime>
+    </File>
+    <File Include="fonts/Setting/Create.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="fonts/Setting/Delete.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="fonts/Setting/Details.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="fonts/Setting/Edit.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="fonts/Setting/Index.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>02/16/2017 08:46:12</publishTime>
+    </File>
+    <File Include="Hubs/ProgressHub.cs">
+      <publishTime>03/01/2017 10:22:05</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>03/07/2017 16:46:12</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/Helper.js">
+      <publishTime>03/01/2017 08:57:28</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.min.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.min.map">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.slim.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.slim.min.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.1.1.slim.min.map">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/jquery-ui-1.12.1.js">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Scripts/jquery-ui-1.12.1.min.js">
+      <publishTime>02/28/2017 15:58:10</publishTime>
+    </File>
+    <File Include="Scripts/jquery.signalR-2.2.1.js">
+      <publishTime>02/28/2017 09:53:45</publishTime>
+    </File>
+    <File Include="Scripts/jquery.signalR-2.2.1.min.js">
+      <publishTime>02/28/2017 09:53:45</publishTime>
+    </File>
+    <File Include="Scripts/jquery.unobtrusive-ajax.js">
+      <publishTime>02/16/2017 09:45:12</publishTime>
+    </File>
+    <File Include="Scripts/jquery.unobtrusive-ajax.min.js">
+      <publishTime>02/16/2017 09:45:12</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.min.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.min.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/kendo.modernizr.custom.js">
+      <publishTime>01/18/2017 08:50:48</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.8.3.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/respond.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/respond.matchmedia.addListener.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/respond.matchmedia.addListener.min.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/respond.min.js">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Scripts/_references.js">
+      <publishTime>03/01/2017 08:57:13</publishTime>
+    </File>
+    <File Include="Views/Account/AdminEdit.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/ConfirmEmail.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/Create.cshtml">
+      <publishTime>02/17/2017 10:55:03</publishTime>
+    </File>
+    <File Include="Views/Account/Delete.cshtml">
+      <publishTime>02/17/2017 10:55:03</publishTime>
+    </File>
+    <File Include="Views/Account/Details.cshtml">
+      <publishTime>02/17/2017 10:55:03</publishTime>
+    </File>
+    <File Include="Views/Account/Edit.cshtml">
+      <publishTime>03/01/2017 14:27:43</publishTime>
+    </File>
+    <File Include="Views/Account/EditAdmin.cshtml">
+      <publishTime>03/08/2017 10:23:25</publishTime>
+    </File>
+    <File Include="Views/Account/ExternalLoginConfirmation.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/ExternalLoginFailure.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/ForgotPassword.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/ForgotPasswordConfirmation.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/Index.cshtml">
+      <publishTime>03/07/2017 13:59:50</publishTime>
+    </File>
+    <File Include="Views/Account/Login.cshtml">
+      <publishTime>03/01/2017 09:25:47</publishTime>
+    </File>
+    <File Include="Views/Account/Register.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/ResetPassword.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/ResetPasswordConfirmation.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/SendCode.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/UserAdmin.cshtml">
+      <publishTime>02/17/2017 15:56:39</publishTime>
+    </File>
+    <File Include="Views/Account/UserAdminEdit.cshtml">
+      <publishTime>02/17/2017 15:56:38</publishTime>
+    </File>
+    <File Include="Views/Account/Users.cshtml">
+      <publishTime>02/17/2017 10:47:22</publishTime>
+    </File>
+    <File Include="Views/Account/VerifyCode.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Account/_ExternalLoginsListPartial.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Announcement/Create.cshtml">
+      <publishTime>03/06/2017 11:14:14</publishTime>
+    </File>
+    <File Include="Views/Announcement/Delete.cshtml">
+      <publishTime>02/23/2017 15:53:56</publishTime>
+    </File>
+    <File Include="Views/Announcement/Details.cshtml">
+      <publishTime>02/24/2017 10:50:51</publishTime>
+    </File>
+    <File Include="Views/Announcement/Digest.cshtml">
+      <publishTime>03/07/2017 08:11:48</publishTime>
+    </File>
+    <File Include="Views/Announcement/Edit.cshtml">
+      <publishTime>02/22/2017 08:39:43</publishTime>
+    </File>
+    <File Include="Views/Announcement/Index.cshtml">
+      <publishTime>02/24/2017 10:08:30</publishTime>
+    </File>
+    <File Include="Views/Category/Create.cshtml">
+      <publishTime>02/16/2017 08:46:07</publishTime>
+    </File>
+    <File Include="Views/Category/Delete.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Category/Details.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Category/Edit.cshtml">
+      <publishTime>03/08/2017 11:11:53</publishTime>
+    </File>
+    <File Include="Views/Category/Index.cshtml">
+      <publishTime>03/07/2017 08:44:20</publishTime>
+    </File>
+    <File Include="Views/Emails/Announcement.cshtml">
+      <publishTime>02/24/2017 13:28:59</publishTime>
+    </File>
+    <File Include="Views/Emails/Approve.cshtml">
+      <publishTime>02/27/2017 16:22:45</publishTime>
+    </File>
+    <File Include="Views/Emails/Digest.cshtml">
+      <publishTime>02/27/2017 16:22:45</publishTime>
+    </File>
+    <File Include="Views/Emails/NoPosts.cshtml">
+      <publishTime>02/27/2017 16:22:45</publishTime>
+    </File>
+    <File Include="Views/Emails/Received.cshtml">
+      <publishTime>02/27/2017 16:22:45</publishTime>
+    </File>
+    <File Include="Views/Emails/Web.config">
+      <publishTime>02/16/2017 11:32:01</publishTime>
+    </File>
+    <File Include="Views/Emails/_EmailLayout.cshtml">
+      <publishTime>02/27/2017 16:22:56</publishTime>
+    </File>
+    <File Include="Views/Emails/_ViewStart.cshtml">
+      <publishTime>02/16/2017 11:32:01</publishTime>
+    </File>
+    <File Include="Views/ErrorPage/Index.cshtml">
+      <publishTime>02/22/2017 10:33:14</publishTime>
+    </File>
+    <File Include="Views/ErrorPage/Oops.cshtml">
+      <publishTime>02/21/2017 11:26:59</publishTime>
+    </File>
+    <File Include="Views/ErrorPage/Unauthorized.cshtml">
+      <publishTime>02/28/2017 13:23:25</publishTime>
+    </File>
+    <File Include="Views/Home/Chat.cshtml">
+      <publishTime>03/07/2017 16:41:03</publishTime>
+    </File>
+    <File Include="Views/Home/Index.cshtml">
+      <publishTime>03/08/2017 11:27:49</publishTime>
+    </File>
+    <File Include="Views/Home/LiveHelp.cshtml">
+      <publishTime>03/07/2017 16:41:03</publishTime>
+    </File>
+    <File Include="Views/Manage/AddPhoneNumber.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Manage/ChangePassword.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Manage/Index.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Manage/ManageLogins.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Manage/SetPassword.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Manage/VerifyPhoneNumber.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Roles/Create.cshtml">
+      <publishTime>02/21/2017 10:03:38</publishTime>
+    </File>
+    <File Include="Views/Roles/Edit.cshtml">
+      <publishTime>02/21/2017 10:03:38</publishTime>
+    </File>
+    <File Include="Views/Roles/Index.cshtml">
+      <publishTime>02/21/2017 10:03:38</publishTime>
+    </File>
+    <File Include="Views/Roles/ManageUserRoles.cshtml">
+      <publishTime>02/21/2017 10:03:38</publishTime>
+    </File>
+    <File Include="Views/Setting/Create.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Setting/Delete.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Setting/Details.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Setting/Edit.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Setting/Index.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/Currency.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/Date.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/DateTime.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/Email.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/EmailAddress.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/GridForeignKey.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/Integer.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/Number.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/Password.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/String.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/Time.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/EditorTemplates/Url.cshtml">
+      <publishTime>01/18/2017 11:58:26</publishTime>
+    </File>
+    <File Include="Views/Shared/Error.cshtml">
+      <publishTime>02/22/2017 10:39:52</publishTime>
+    </File>
+    <File Include="Views/Shared/Lockout.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Views/Shared/_Events.cshtml">
+      <publishTime>02/27/2017 14:50:25</publishTime>
+    </File>
+    <File Include="Views/Shared/_EventsApplet.cshtml">
+      <publishTime>02/27/2017 14:50:25</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout - Copy.cshtml">
+      <publishTime>02/22/2017 14:08:09</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>03/08/2017 10:05:55</publishTime>
+    </File>
+    <File Include="Views/Shared/_LoginPartial.cshtml">
+      <publishTime>03/07/2017 16:43:29</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>02/16/2017 09:37:17</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>02/16/2017 08:46:08</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>03/08/2017 10:06:55</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

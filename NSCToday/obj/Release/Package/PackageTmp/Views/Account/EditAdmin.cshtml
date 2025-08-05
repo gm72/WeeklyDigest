@@ -1,0 +1,164 @@
+﻿@model NSCToday.Models.ApplicationUser
+
+@{
+    ViewBag.Title = "Edit";
+}
+
+<div style="margin-top:50px;">
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h2>Account Settings</h2>
+            <h4>As an Administrator, you have full control over the User settings below.</h4>
+        </div>
+        <div class="panel-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @if (TempData["SaveMessage"] != null)
+                    {
+                        <div class="alert alert-success" role="alert">
+                            <span class="fa fa-check-square-o" aria-hidden="true"></span>
+                            @TempData["SaveMessage"]
+                        </div>
+                    }
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    @Html.HiddenFor(model => model.Id)
+                    @Html.HiddenFor(model => model.PasswordHash)
+                    @Html.HiddenFor(model => model.SecurityStamp)
+                    @Html.HiddenFor(model => model.UserName)
+
+                    @*<div class="form-group">
+                                @Html.LabelFor(model => model.PasswordHash, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.PasswordHash, new { htmlAttributes = new { @class = "form-control", @Readonly = true } })
+                                    @Html.ValidationMessageFor(model => model.PasswordHash, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.SecurityStamp, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.SecurityStamp, new { htmlAttributes = new { @class = "form-control", @Readonly = true } })
+                                    @Html.ValidationMessageFor(model => model.SecurityStamp, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.UserName, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.UserName, new { htmlAttributes = new { @class = "form-control", @Readonly = true } })
+                                @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>*@
+
+                    <div class="panel panel-primary" style="padding:10px;">
+                        <div class="panel panel-heading"><h3 class="panel-title">Account Information</h3></div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FirstName, "First Name", htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.LastName, "Last Name", htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Email, "Email address where we will send your digest alerts", htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-primary" style="padding:10px;">
+                        <div class="panel panel-heading"><h3 class="panel-title">Subscription Information</h3></div>
+                        <div class="form-group form-inline">
+                            @Html.LabelFor(model => model.Subscription, "Check here to turn your alerts on", htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                <div class="checkbox">
+                                    @Html.EditorFor(model => model.Subscription, new { htmlAttributes = new { @class = "form-control", @id = "ckSubscription" } })
+                                    @Html.ValidationMessageFor(model => model.Subscription, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group" id="divFrequency">
+                            @Html.LabelFor(model => model.Frequency, "How often would you like to receive the digest?", htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EnumDropDownListFor(model => model.Frequency, htmlAttributes: new { @id = "ddFrequency" })
+                                @Html.ValidationMessageFor(model => model.Frequency, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="divWeekly">
+                            @Html.LabelFor(model => model.WeekDays, "Which day of the week would you like to receive the digest?", htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                <div class="checkbox">
+                                    @Html.EnumDropDownListFor(model => model.WeekDays)
+                                    @Html.ValidationMessageFor(model => model.WeekDays, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="divAccessLevel">
+                            @Html.LabelFor(model => model.AccessLevel, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+
+                                @*@Html.RadioButtonFor(model => model.AccessLevel, new { htmlAttributes = new { @class = "form-control" } })*@
+                                @Html.RadioButtonFor(m => Model.AccessLevel, "1") User
+                                @Html.RadioButtonFor(m => m.AccessLevel, "2") Approver
+                                @Html.RadioButtonFor(m => m.AccessLevel, "3") Admin
+                                @Html.ValidationMessageFor(model => model.AccessLevel, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div id="divDailyAlert">
+                            <div class="well well-sm label-info">
+                                <span class="fa fa-lg fa-envelope"></span>
+                                You will receive a daily email each morning
+                            </div>
+                        </div>
+                        <div id="divMonthlyAlert">
+                            <div class="well well-sm label-info">
+                                <span class="fa fa-lg fa-envelope"></span>
+                                You will receive monthly emails on the 1st of each month
+                            </div>
+                        </div>
+                        <div id="divWeeklyAlert">
+                            <div class="well well-sm label-info">
+                                <span class="fa fa-lg fa-envelope"></span>
+                                You will receive emails Monday mornings for the previous work week
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <input type="submit" value="Save" class="btn btn-default" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+
+<p></p>
+
+
+
+

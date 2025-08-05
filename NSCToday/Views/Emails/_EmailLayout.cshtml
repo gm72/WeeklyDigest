@@ -1,0 +1,322 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Nevada State Weekly Digest</title>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <style type="text/css">
+        /* CLIENT-SPECIFIC STYLES */
+        body, table, td, a {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        /* Prevent WebKit and Windows mobile changing default text sizes */
+        table, td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        /* Remove spacing between tables in Outlook 2007 and up */
+        img {
+            -ms-interpolation-mode: bicubic;
+        }
+        /* Allow smoother rendering of resized image in Internet Explorer */
+
+        /* RESET STYLES */
+        img {
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+        }
+
+        table {
+            border-collapse: collapse !important;
+        }
+
+        body {
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+        }
+
+        /* iOS BLUE LINKS */
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+
+        /* MOBILE STYLES */
+        @@media screen and (max-width: 525px) {
+
+            /* ALLOWS FOR FLUID TABLES */
+            .wrapper {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            /* ADJUSTS LAYOUT OF LOGO IMAGE */
+            .logo img {
+                margin: 0 auto !important;
+            }
+
+            /* USE THESE CLASSES TO HIDE CONTENT ON MOBILE */
+            .mobile-hide {
+                display: none !important;
+            }
+
+            .img-max {
+                max-width: 100% !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+
+            /* FULL-WIDTH TABLES */
+            .responsive-table {
+                width: 100% !important;
+            }
+
+            /* UTILITY CLASSES FOR ADJUSTING PADDING ON MOBILE */
+            .padding {
+                padding: 10px 5% 15px 5% !important;
+            }
+
+            .padding-meta {
+                padding: 30px 5% 0px 5% !important;
+                text-align: center;
+            }
+
+            .no-padding {
+                padding: 0 !important;
+            }
+
+            .section-padding {
+                padding-top:25px !important;
+                padding-bottom:25px !important;
+                padding-left:5px !important;
+                padding-right:5px !important;
+            }
+
+            /* ADJUST BUTTONS ON MOBILE */
+            .mobile-button-container {
+                margin: 0 auto;
+                width: 100% !important;
+            }
+
+            .mobile-button {
+                padding: 15px !important;
+                border: 0 !important;
+                font-size: 14px !important;
+                display: block !important;
+            }
+        }
+
+        /* ANDROID CENTER FIX */
+        div[style*="margin: 16px 0;"] {
+            margin: 0 !important;
+        }
+
+
+        /* Client-specific Styles */
+        #outlook a {
+            padding: 0;
+        }
+        /* Force Outlook to provide a "view in browser" menu link. */
+        /* Prevent Webkit and Windows Mobile platforms from changing default font sizes, while not breaking desktop design. */
+        .ExternalClass {
+            width: 100%;
+        }
+            /* Force Hotmail to display emails at full width */
+            .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {
+                line-height: 100%;
+            }
+        /* Force Hotmail to display normal line spacing.*/
+        #backgroundTable {
+            margin: 0;
+            padding: 0;
+            width: 100% !important;
+            line-height: 100% !important;
+        }
+
+        img {
+            outline: none;
+            text-decoration: none;
+            border: none;
+            -ms-interpolation-mode: bicubic;
+        }
+
+        a img {
+            border: none;
+        }
+
+        .image_fix {
+            display: block;
+        }
+
+        p {
+            margin: 0px 0px !important;
+        }
+
+        table td {
+            border-collapse: collapse;
+        }
+
+        table {
+            border-collapse: collapse;
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+
+        a {
+            color: #0a8cce;
+            text-decoration: none;
+            text-decoration: none !important;
+        }
+        /*STYLES*/
+        table[class=full] {
+            width: 100%;
+            clear: both;
+        }
+        /*IPAD STYLES*/
+        @@media only screen and (max-width: 640px) {
+            a[href^="tel"], a[href^="sms"] {
+                text-decoration: none;
+                color: #0a8cce; /* or whatever your want */
+                pointer-events: none;
+                cursor: default;
+            }
+
+            .mobile_link a[href^="tel"], .mobile_link a[href^="sms"] {
+                text-decoration: default;
+                color: #0a8cce !important;
+                pointer-events: auto;
+                cursor: default;
+            }
+        }
+        /*IPHONE STYLES*/
+        @@media only screen and (max-width: 480px) {
+            a[href^="tel"], a[href^="sms"] {
+                text-decoration: none;
+                color: #0a8cce; /* or whatever your want */
+                pointer-events: none;
+                cursor: default;
+            }
+
+            .mobile_link a[href^="tel"], .mobile_link a[href^="sms"] {
+                text-decoration: default;
+                color: #0a8cce !important;
+                pointer-events: auto;
+                cursor: default;
+            }
+    </style>
+</head>
+<body style="margin: 0 !important; padding: 0 !important;">
+
+    <div style="display: none; font-size: 1px; color: #fefefe; line-height: 1px; font-family: Candara; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
+        Nevada State University | Be Bold. Be Great. Be State.
+    </div>
+
+  
+        <table cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+                <td bgcolor="#ffffff" align="center" style="padding: 10px;" class="section-padding">
+                    <!--[if (gte mso 9)|(IE)]>
+                    <table align="center" border="0" cellspacing="0" cellpadding="0" width="500">
+                    <tr>
+                    <td align="center" valign="top" width="500">
+                    <![endif]-->
+                    <table cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td bgcolor="#000" align="center" style="padding: 10px;" class="section-padding">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align="center" border="0" cellspacing="0" cellpadding="0" width="500">
+                                <tr>
+                                <td align="center" valign="top" width="500">
+                                <![endif]-->
+                                <table border="1" bordercolor="#fbb445" cellpadding="0" cellspacing="0" style="max-width: 500px;" class="responsive-table">
+                                    <tr>
+                                        <td>
+                                            <table border="0" cellspacing="0" cellpadding="0">
+                                                <tr>
+                                                    <td valign="top" style="padding: 20px;">
+                                                        <center><img src="https://web.nevadastate.edu/fa/Logo-Horizontal-Resized.png" alt="Weekly Digest" class="img-responsive" /></center>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        @RenderBody()
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td align="center">
+                                                        <table border="0" cellspacing="20" cellpadding="20" bgcolor="#000">
+                                                            <tr>
+                                                                <td align="center" style="padding: 10px;" class="padding">
+                                                                    <table border="0" cellspacing="15" cellpadding="5" class="mobile-button-container">
+                                                                        <tr>
+                                                                            <td align="center" style="border-radius: 3px;" bgcolor="#FFF"><a href="https://webapps.nevadastate.edu/digest/announcement/digest?View=0" target="_blank" style="font-size: 14px; font-family: Candara; color: #101820; text-decoration: none; border-radius: 5px; padding: 10px; display: inline-block;" class="mobile-button">Go to Nevada State Weekly Digest &rarr;</a></td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                        <tr>
+                            <td bgcolor="#ffffff" align="center" style="padding: 20px 0px;">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align="center" border="0" cellspacing="0" cellpadding="0" width="500">
+                                <tr>
+                                <td align="center" valign="top" width="500">
+                                <![endif]-->
+                                <!-- UNSUBSCRIBE COPY -->
+                                <table border="0" cellspacing="0" cellpadding="0" align="center" style="max-width: 500px;" class="responsive-table">
+                                    <tr>
+                                        <td align="center" style="font-size: 12px; line-height: 18px; font-family: Candara; color:#666666;">
+                                            Nevada State University | Nevada State Weekly Digest
+                                            <br />
+                                            @{
+                                                string link = "http://webapps.nevadastate.edu/digest/account/unsubscribe/" + ViewBag.UnsubsribeID;
+                                            }
+                                            <!--
+                                                if (ViewBag.Type != null && ViewBag.Type == "Digest")
+                                                {
+                                                    <a style="color: #666666; text-decoration: none;" target="_blank" href=@link>Unsubscribe</a>
+                                                }
+                                            -->
+                                        </td>
+                                    </tr>
+                                </table>
+                                <!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+ 
+</body>
+</html>

@@ -1,0 +1,124 @@
+﻿@model PagedList.IPagedList<NSCToday.Models.Announcement>
+@using PagedList.Mvc;
+<link href="~/Content/PagedList.css" rel="stylesheet" type="text/css" />
+
+@{
+    ViewBag.Title = "Announcements";
+}
+<div class="panel panel-default" style="margin-top:50px;">
+    <div class="panel-heading">
+        <h2>Manage Announcements</h2>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-12">
+                <h4>Manage announcements using the access controls below. You may approve, modify and delete announcement for which you have access.</h4>
+                @if (TempData["Message"] != null)
+            {
+                    <div class="alert alert-info text-center" role="alertdialog">
+                        <span class="fa fa-id-card-o" aria-hidden="true"></span>
+                        @TempData["Message"].ToString()
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                @using (Html.BeginForm("Index", "Announcement", FormMethod.Get))
+                {
+
+                    @Html.TextBox("SearchString", ViewBag.CurrentFilter as string, new { @class = "form-control" })
+                    <input type="submit" value="Search" class="btn btn-success" />
+                    <p></p>
+                }
+            </div>
+            <div class="col-md-8">
+                @if (User.IsInRole("SuperUser"))
+                {
+                    using (Html.BeginForm("Index", "Announcement", FormMethod.Get))
+                    {
+                        @Html.DropDownList("CategoryID", null, new { onchange = "this.form.submit()", @class = "form-control" })
+                    }
+                }
+            </div>
+            @*<div class="col-md-1">
+                    @Html.ActionLink("Reset", "Index", "Announcement")
+                </div>*@
+        </div>
+
+        <table class="table table-striped">
+
+            <tr>
+                <th>
+                    Status
+                </th>
+                <th>
+                    Category
+                </th>
+                <th>
+                    Event Name
+                </th>
+                @*<th>
+                        Submitter
+                    </th>*@
+                <th>
+                    @Html.ActionLink("Post Date", "Index", new { sortOrder = ViewBag.DateSortParm, currentFilter = ViewBag.CurrentFilter })
+                </th>
+                <th>
+                    Views
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @if (item.Approved == true && item.DayPosted > DateTime.Now)
+                {
+                            <span class="label label-default">Approved/Pending</span>
+                        }
+                        else if (item.Approved == true)
+                        {
+                            <span class="label label-success">Approved</span>
+
+                        }
+                        else
+                        {
+                            <input class="btn btn-primary btn-xs" data-toggle="tooltip" data-placement="left" title="Approve" data-original-title="Approve" type="button" value="Approve" onclick="@("window.location.href='" + @Url.Action("Approve", "Announcement", new { id = item.ID }, null) + "'");" />
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Category.Item)
+                    </td>
+
+                    <td>
+                        @Html.ActionLink(item.EventName, "Details", "Announcement", new { id = item.ID }, null)
+                    </td>
+                    @*<td>
+                            @Html.DisplayFor(modelItem => item.UserId)
+                        </td>*@
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DayPosted)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Views)
+                    </td>
+                    <td>
+                        <a href="@Url.Action("Edit", "Announcement", new { id = item.ID })" class="btn btn-default btn-xs">Edit</a>
+                        <a href="@Url.Action("Details", "Announcement", new { id = item.ID })" class="btn btn-default btn-xs">Details</a>
+                        <a href="@Url.Action("Delete", "Announcement", new { id = item.ID })" class="btn btn-default btn-xs">Delete</a>
+                    </td>
+                </tr>
+            }
+
+        </table>
+        <br />
+        Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) of @Model.PageCount
+
+        @Html.PagedListPager(Model, page => Url.Action("Index",
+    new { page, sortOrder = ViewBag.CurrentSort, currentFilter = ViewBag.CurrentFilter }))
+
+
+    </div>
+</div>

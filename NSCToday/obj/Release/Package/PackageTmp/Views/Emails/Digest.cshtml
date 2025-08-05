@@ -1,0 +1,59 @@
+﻿@{
+    var todaysList = ViewBag.DigestContent as List<NSCToday.Models.Announcement>;
+}
+
+@{
+    var freq = "Daily";
+    if (ViewBag.Frequency == 1)
+    {
+        freq = "Weekly";
+    }
+}
+
+<table border="0" cellspacing="5" cellpadding="5" style="font-family:Candara; color: #101820;">
+    <tr>
+        <td bgcolor="#fff" align="center" style="font-size: 22px; padding: 10px;">
+            Hello @ViewBag.FirstName!<p></p>
+            <div style="font-size: 18px; padding-top:15px;">
+                Here is your Nevada State University @freq Digest for<br />@ViewBag.DigestDate
+                <p></p>
+                <span style="font-size:12px;">(Covering Dates: @ViewBag.DigestDateFrom - @ViewBag.DigestDateTo)</span>
+            </div>
+        </td>
+    </tr>
+
+    @foreach (var item in todaysList)
+            {
+        <tr>
+            <td bgcolor="#FFF8E7" align="center" class="section-padding">
+                <!--[if (gte mso 9)|(IE)]>
+                <table align="center" border="0" cellspacing="0" cellpadding="0" width="500">
+                <tr>
+                <td align="center" valign="top" width="500">
+                <![endif]-->
+                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-family:Candara; color: #101820; padding-bottom: 20px; max-width: 500px;" class="responsive-table">
+                    <tr>
+                        <td align="center" height="100%" valign="top" width="100%">
+                            <div style="display:inline-block; margin: 0 -2px; max-width:385px; vertical-align:top; width:100%;" class="alert alert-info">
+
+                                @{
+                                    string link = "http://webapps.nevadastate.edu/digest/announcement/display/" + item.ID;
+
+                                }
+                                <a target="_parent" href=@link>@item.EventName</a>
+                                <br />
+                                @Html.DisplayFor(modelItem => item.MoreInfo)
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+                                    }
+
+    <!--[if (gte mso 9)|(IE)]>
+    </td>
+    </tr>
+    </table>
+    <![endif]-->
+</table>
